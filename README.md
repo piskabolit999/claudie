@@ -1,5 +1,9 @@
 # Claudie: your mini assistant
 
+![License: MIT](https://img.shields.io/badge/license-MIT-2b2b2b?style=for-the-badge)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=for-the-badge)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge)
+
 Claudie is a small pixel-art crab that sits on your desktop, above every window,
 and reacts to what Claude Code is doing. He flinches when you grab him, puts on
 headphones when you plug them in, dances to music, and changes outfit with the
@@ -14,6 +18,20 @@ from the right-click menu to follow.
 - Plugged-in devices on Windows: headphones, game controllers, other Bluetooth gadgets.
 - Music playing on the PC (Windows media session): he sways and shows the track.
 - Idle time: he plays one of a dozen small shows, and falls asleep after five minutes.
+
+## What he can do on your PC
+
+Ask him in the chat box and he can act, not only talk:
+
+- Open an app by name. He scans your installed apps and forgives typos.
+- Create a folder, press media keys (play, pause, next).
+- Open a site or a web search in your default browser (LibreWolf is supported), open a new tab, close the current tab.
+- Close the active window or an app by name.
+- Look at your screen and tell you what is on it, or click something you describe.
+
+## Privacy and safety
+
+Describing the screen or clicking something on it takes a screenshot and sends it to Google's Gemini vision API, so it only works if you add a Gemini key. Claudie saves the screenshot to a temporary file and deletes it right after. Clicking moves your real mouse, and closing a window or app closes it, so ask for those on purpose.
 
 ## Requirements
 
@@ -70,6 +88,7 @@ or set the same name as an environment variable. Keep `keys.json` private; it is
 | `overlay.pyw` | The window, the chat, the menus, the animation loop |
 | `world.py` | Themes, weather, costumes, devices and music |
 | `hook.py` | Claude Code hook: writes one state file per chat |
+| `pc_actions.py` | The PC actions: apps, folders, browser, windows, screen look and click |
 | `freeai.py` | Free LLM backends for chat and translation |
 | `l10n.py` | Interface strings and translations |
 | `test_claudik.py` | Self-check: logic plus a draw of every state |
